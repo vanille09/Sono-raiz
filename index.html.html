@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONO-RAÍZ — Investigación Transmedia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --negro: #0e0e0e;
+    --blanco: #f5f0e8;
+    --acento: #c8410a;
+    --acento2: #1a4a3a;
+    --gris: #2a2a2a;
+    --texto-muted: #888;
+    --linea: rgba(255,255,255,0.1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(14,14,14,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--linea);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; letter-spacing: 0.1em;
+    color: var(--blanco); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--texto-muted); text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.12em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blanco); }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(200,65,10,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(26,74,58,0.15) 0%, transparent 50%);
+  }
+  .hero-tag {
+    font-size: 0.75rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--acento);
+    margin-bottom: 1.5rem; position: relative;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-tag::before { content: ''; display: block; width: 40px; height: 1px; background: var(--acento); }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 12rem);
+    line-height: 0.88; position: relative; margin-bottom: 2rem;
+  }
+  .hero-title span { color: var(--acento); }
+  .hero-pregunta {
+    max-width: 680px;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic; font-size: 1.25rem; line-height: 1.6;
+    color: rgba(245,240,232,0.75);
+    border-left: 2px solid var(--acento);
+    padding-left: 1.5rem; margin-bottom: 3rem;
+  }
+  .hero-scroll {
+    font-size: 0.75rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--texto-muted);
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .scroll-line {
+    width: 40px; height: 1px; background: var(--texto-muted);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%,100% { width: 40px; opacity: 1; }
+    50% { width: 70px; opacity: 0.4; }
+  }
+
+  section {
+    padding: 7rem 3rem;
+    border-top: 1px solid var(--linea);
+    max-width: 1200px; margin: 0 auto;
+  }
+  .section-tag {
+    font-size: 0.7rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--acento);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-tag::before { content: ''; display: block; width: 24px; height: 1px; background: var(--acento); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 0.02em; line-height: 1; margin-bottom: 3rem;
+  }
+
+  /* REFERENTES */
+  .referentes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1px; background: var(--linea); border: 1px solid var(--linea);
+  }
+  .referente-card {
+    background: var(--negro); padding: 2rem;
+    transition: background 0.3s; position: relative; overflow: hidden;
+  }
+  .referente-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 0; background: var(--acento);
+    transition: height 0.4s ease;
+  }
+  .referente-card:hover::before { height: 100%; }
+  .referente-card:hover { background: var(--gris); }
+  .ref-num { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: rgba(200,65,10,0.2); line-height: 1; margin-bottom: 0.5rem; }
+  .ref-name { font-family: 'Instrument Serif', serif; font-size: 1.2rem; margin-bottom: 0.4rem; }
+  .ref-url { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--acento); margin-bottom: 1rem; }
+  .ref-tipo { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--linea); }
+  .ref-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 0.4rem; margin-top: 1rem; }
+  .ref-text { font-size: 0.88rem; line-height: 1.6; color: rgba(245,240,232,0.75); }
+  .ref-valor { font-size: 0.88rem; line-height: 1.6; color: rgba(245,240,232,0.9); border-left: 1px solid var(--acento2); padding-left: 0.8rem; margin-top: 0.4rem; }
+
+  /* DATOS */
+  .datos-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .fuentes-list { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
+  .fuente-item { display: flex; gap: 1rem; padding: 1.2rem; background: var(--gris); border-left: 2px solid transparent; transition: border-color 0.2s; }
+  .fuente-item:hover { border-left-color: var(--acento); }
+  .fuente-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--acento); opacity: 0.6; min-width: 28px; line-height: 1; padding-top: 2px; }
+  .fuente-ref { font-size: 0.82rem; font-weight: 500; margin-bottom: 0.3rem; }
+  .fuente-desc { font-size: 0.78rem; color: var(--texto-muted); line-height: 1.5; }
+  .tablas-stack { display: flex; flex-direction: column; gap: 3rem; }
+  .tabla-subtitulo { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--texto-muted); margin-bottom: 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  thead tr { background: var(--acento); }
+  thead th { text-align: left; padding: 0.6rem 1rem; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; color: var(--blanco); }
+  tbody tr:nth-child(odd) { background: var(--gris); }
+  tbody tr:nth-child(even) { background: rgba(42,42,42,0.4); }
+  tbody td { padding: 0.6rem 1rem; color: rgba(245,240,232,0.85); border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .intensidad-alto { color: #f5a623; font-weight: 500; }
+  .intensidad-muyalto { color: #e2431e; font-weight: 500; }
+  .intensidad-extremo { color: #ff1a1a; font-weight: 700; }
+  .exceso { color: #e2431e; font-weight: 500; }
+
+  /* CRUCE */
+  .cruce-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--linea); border: 1px solid var(--linea); }
+  .cruce-card { background: var(--negro); padding: 2rem; }
+  .cruce-num { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(200,65,10,0.15); line-height: 1; margin-bottom: 0.5rem; }
+  .cruce-titulo { font-family: 'Instrument Serif', serif; font-size: 1rem; margin-bottom: 1rem; color: var(--acento); font-style: italic; }
+  .cruce-texto { font-size: 0.85rem; line-height: 1.7; color: rgba(245,240,232,0.75); }
+
+  /* AFECTACIONES */
+  .afectaciones-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1px; background: var(--linea); border: 1px solid var(--linea); }
+  .afectacion-card { background: var(--negro); padding: 1.5rem; display: flex; gap: 1rem; align-items: flex-start; }
+  .afectacion-icon { font-size: 1.4rem; min-width: 32px; }
+  .afectacion-area { font-weight: 500; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .afectacion-desc { font-size: 0.8rem; color: rgba(245,240,232,0.6); line-height: 1.5; }
+
+  /* TESTIMONIOS */
+  .testimonios-intro { font-size: 0.88rem; color: rgba(245,240,232,0.6); max-width: 600px; margin-bottom: 3rem; line-height: 1.7; }
+  .testimonios-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .testimonio-card { background: var(--gris); border-top: 3px solid var(--acento); padding: 2.5rem; }
+  .testimonio-comilla { font-family: 'Bebas Neue', sans-serif; font-size: 6rem; color: rgba(200,65,10,0.15); line-height: 0.7; margin-bottom: 1rem; display: block; }
+  .testimonio-texto { font-family: 'Instrument Serif', serif; font-size: 1.05rem; line-height: 1.75; color: rgba(245,240,232,0.88); margin-bottom: 2rem; font-style: italic; }
+  .testimonio-footer { border-top: 1px solid var(--linea); padding-top: 1.2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .testimonio-perfil { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acento); }
+  .testimonio-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.6rem; border: 1px solid rgba(200,65,10,0.35); color: rgba(245,240,232,0.55); }
+
+  .destacado-strip { margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1px; background: var(--linea); border: 1px solid var(--linea); }
+  .destacado-item { background: var(--negro); padding: 1.8rem; }
+  .destacado-frase { font-family: 'Instrument Serif', serif; font-size: 1rem; font-style: italic; color: rgba(245,240,232,0.8); line-height: 1.6; margin-bottom: 0.8rem; border-left: 2px solid var(--acento); padding-left: 1rem; }
+  .destacado-origen { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--texto-muted); }
+
+  footer { border-top: 1px solid var(--linea); padding: 3rem; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-end; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.1em; color: rgba(245,240,232,0.2); }
+  .footer-info { text-align: right; font-size: 0.75rem; color: var(--texto-muted); line-height: 1.8; }
+
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 0 1.5rem 4rem; }
+    section { padding: 5rem 1.5rem; }
+    .datos-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .cruce-grid { grid-template-columns: 1fr; }
+    .testimonios-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; }
+    .footer-info { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">SONO-RAÍZ</a>
+  <ul class="nav-links">
+    <li><a href="#rastreo">Rastreo</a></li>
+    <li><a href="#rigurosidad">Rigurosidad</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">Investigación transmedia — Medellín 2026</div>
+  <h1 class="hero-title">SONO<br><span>RAÍZ</span></h1>
+  <p class="hero-pregunta">
+    ¿Cómo el ruido producido por las obras civiles del Metro de la 80 impacta la vida cotidiana y las dinámicas sociales del sector Robledo, y qué alternativas innovadoras podrían mitigar este impacto durante el proceso constructivo?
+  </p>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Explorar la investigación
+  </div>
+</div>
+
+<!-- FASE 1 -->
+<section id="rastreo">
+  <div class="section-tag">Fase 01</div>
+  <h2 class="section-title">Rastreo<br>Fuentes abiertas</h2>
+  <div class="referentes-grid fade-in">
+    <div class="referente-card">
+      <div class="ref-num">01</div>
+      <div class="ref-name">Más Arte Más Acción</div>
+      <div class="ref-url">masartemasaccion.org</div>
+      <div class="ref-tipo">Plataforma de arte contemporáneo ambiental</div>
+      <div class="ref-label">Arquitectura de participación</div>
+      <div class="ref-text">El usuario navega proyectos por territorio y temática; puede leer investigaciones, ver galerías y contactar colectivos. Red social + web editorial.</div>
+      <div class="ref-label">Valor para SONO-RAÍZ</div>
+      <div class="ref-valor">Conexión arte + territorio + problemática ambiental. Modelo de cómo integrar comunidad y creación en una sola plataforma.</div>
+    </div>
+    <div class="referente-card">
+      <div class="ref-num">02</div>
+      <div class="ref-name">Instituto Humboldt — Cartografías Digitales</div>
+      <div class="ref-url">humboldt.org.co</div>
+      <div class="ref-tipo">Instituto de investigación en biodiversidad y datos ambientales</div>
+      <div class="ref-label">Arquitectura de participación</div>
+      <div class="ref-text">El usuario explora capas de datos en mapas interactivos por región, ecosistema o especie. Filtros, descargas y visualizaciones dinámicas.</div>
+      <div class="ref-label">Valor para SONO-RAÍZ</div>
+      <div class="ref-valor">Inspiración directa para la cartografía sonora. Muestra cómo traducir datos científicos complejos en visualización geográfica comprensible.</div>
+    </div>
+    <div class="referente-card">
+      <div class="ref-num">03</div>
+      <div class="ref-name">CEDAIT — UdeA</div>
+      <div class="ref-url">udea.edu.co/cedait</div>
+      <div class="ref-tipo">Centro de investigación en tecnologías ambientales</div>
+      <div class="ref-label">Arquitectura de participación</div>
+      <div class="ref-text">Portal de divulgación científica. El usuario accede a publicaciones, proyectos activos y noticias. Vinculación universidad-industria-sociedad.</div>
+      <div class="ref-label">Valor para SONO-RAÍZ</div>
+      <div class="ref-valor">Fundamenta la propuesta desde un enfoque científico-tecnológico. Justifica que SONO-RAÍZ no es solo artística sino también ambiental aplicada.</div>
+    </div>
+    <div class="referente-card">
+      <div class="ref-num">04</div>
+      <div class="ref-name">European Environment Agency — Noise Map</div>
+      <div class="ref-url">noise.eea.europa.eu</div>
+      <div class="ref-tipo">Mapa interactivo de ruido ambiental (OMS/EEA)</div>
+      <div class="ref-label">Arquitectura de participación</div>
+      <div class="ref-text">El usuario selecciona ciudad, fuente de ruido y rango de dB. Visualización en capas, comparación entre ciudades, descarga de datos.</div>
+      <div class="ref-label">Valor para SONO-RAÍZ</div>
+      <div class="ref-valor">Referente directo para representar datos acústicos visualmente. Demuestra que el ruido puede ser narrado espacialmente.</div>
+    </div>
+    <div class="referente-card">
+      <div class="ref-num">05</div>
+      <div class="ref-name">Urban Soundscapes of the World</div>
+      <div class="ref-url">soundscape.net</div>
+      <div class="ref-tipo">Plataforma de paisajes sonoros urbanos</div>
+      <div class="ref-label">Arquitectura de participación</div>
+      <div class="ref-text">El usuario escucha grabaciones geolocalizadas de ciudades del mundo, compara ambientes sonoros y puede subir sus propias grabaciones.</div>
+      <div class="ref-label">Valor para SONO-RAÍZ</div>
+      <div class="ref-valor">Humaniza el dato acústico. Modelo de cómo el sonido puede ser contenido narrativo y documental aplicable al registro sonoro de la obra.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FASE 2 -->
+<section id="rigurosidad">
+  <div class="section-tag">Fase 02</div>
+  <h2 class="section-title">Rigurosidad<br>Fuentes científicas</h2>
+
+  <div class="datos-layout">
+    <div class="fade-in">
+      <p class="tabla-subtitulo">Fuentes académicas e institucionales</p>
+      <ul class="fuentes-list">
+        <li class="fuente-item">
+          <div class="fuente-num">1</div>
+          <div><div class="fuente-ref">Basner et al. (2014) — The Lancet, 383(9925)</div><div class="fuente-desc">Auditory and non-auditory effects of noise on health. Respalda efectos en salud: estrés, sueño, concentración, frecuencia cardiaca.</div></div>
+        </li>
+        <li class="fuente-item">
+          <div class="fuente-num">2</div>
+          <div><div class="fuente-ref">California DoT (2015)</div><div class="fuente-desc">Technical noise analysis for construction projects. Niveles de ruido por tipo de maquinaria y distancia desde la obra.</div></div>
+        </li>
+        <li class="fuente-item">
+          <div class="fuente-num">3</div>
+          <div><div class="fuente-ref">Federal Highway Administration (2006)</div><div class="fuente-desc">Roadway construction noise model user's guide. U.S. DOT. Niveles de maquinaria pesada en contexto de obra vial.</div></div>
+        </li>
+        <li class="fuente-item">
+          <div class="fuente-num">4</div>
+          <div><div class="fuente-ref">Ministerio de Ambiente Colombia — Res. 0627/2006</div><div class="fuente-desc">Marco legal colombiano. Define límites por zona: residencial 65 dB día, 55 dB noche.</div></div>
+        </li>
+        <li class="fuente-item">
+          <div class="fuente-num">5</div>
+          <div><div class="fuente-ref">Ontario Ministry of Labour (2021)</div><div class="fuente-desc">Noise levels from construction equipment. Base de datos de niveles por equipo de construcción.</div></div>
+        </li>
+        <li class="fuente-item">
+          <div class="fuente-num">6</div>
+          <div><div class="fuente-ref">World Health Organization (2018)</div><div class="fuente-desc">Environmental noise guidelines for the European Region. Estándar internacional para efectos del ruido en salud pública.</div></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="tablas-stack fade-in">
+      <div>
+        <p class="tabla-subtitulo">Ruido por tipo de maquinaria</p>
+        <table>
+          <thead><tr><th>Maquinaria</th><th>Nivel (dB)</th><th>Intensidad</th></tr></thead>
+          <tbody>
+            <tr><td>Excavadora</td><td>85 – 95 dB</td><td class="intensidad-alto">Alto</td></tr>
+            <tr><td>Bulldozer</td><td>85 – 95 dB</td><td class="intensidad-alto">Alto</td></tr>
+            <tr><td>Martillo hidráulico</td><td>90 – 110 dB</td><td class="intensidad-muyalto">Muy alto</td></tr>
+            <tr><td>Martillo neumático</td><td>95 – 115 dB</td><td class="intensidad-muyalto">Muy alto</td></tr>
+            <tr><td>Compactadora</td><td>90 – 112 dB</td><td class="intensidad-muyalto">Muy alto</td></tr>
+            <tr><td>Camiones de obra</td><td>80 – 90 dB</td><td class="intensidad-alto">Alto</td></tr>
+            <tr><td>Pilotaje</td><td>Hasta 125 dB</td><td class="intensidad-extremo">Extremo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p class="tabla-subtitulo">Ruido según distancia desde la obra</p>
+        <table>
+          <thead><tr><th>Distancia</th><th>Nivel aproximado</th></tr></thead>
+          <tbody>
+            <tr><td>5 metros</td><td>95 – 110 dB</td></tr>
+            <tr><td>15 metros</td><td>85 – 95 dB</td></tr>
+            <tr><td>30 metros</td><td>80 – 90 dB</td></tr>
+            <tr><td>50 metros</td><td>70 – 85 dB</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.75rem;color:var(--texto-muted);margin-top:0.6rem;font-style:italic;">Incluso a 50 m el nivel supera los 65 dB permitidos en zonas residenciales.</p>
+      </div>
+      <div>
+        <p class="tabla-subtitulo">Comparación: obra vs. límite legal (Res. 0627/2006)</p>
+        <table>
+          <thead><tr><th>Fuente de ruido</th><th>Real</th><th>Límite</th><th>Exceso</th></tr></thead>
+          <tbody>
+            <tr><td>Excavadora</td><td>90 dB</td><td>65 dB</td><td class="exceso">+25 dB</td></tr>
+            <tr><td>Martillo hidráulico</td><td>105 dB</td><td>65 dB</td><td class="exceso">+40 dB</td></tr>
+            <tr><td>Compactadora</td><td>100 dB</td><td>65 dB</td><td class="exceso">+35 dB</td></tr>
+            <tr><td>Camión de obra</td><td>85 dB</td><td>65 dB</td><td class="exceso">+20 dB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p class="tabla-subtitulo">Límites legales en Colombia</p>
+        <table>
+          <thead><tr><th>Tipo de zona</th><th>Día</th><th>Noche</th></tr></thead>
+          <tbody>
+            <tr><td>Residencial</td><td>65 dB</td><td>55 dB</td></tr>
+            <tr><td>Comercial</td><td>70 dB</td><td>60 dB</td></tr>
+            <tr><td>Industrial</td><td>75 dB</td><td>70 dB</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:5rem;" class="fade-in">
+    <p class="tabla-subtitulo">Datos cualitativos — Afectaciones en la vida cotidiana</p>
+    <div class="afectaciones-grid">
+      <div class="afectacion-card"><div class="afectacion-icon">🌙</div><div><div class="afectacion-area">Sueño</div><div class="afectacion-desc">Dificultad para dormir por ruido constante en horarios de obra</div></div></div>
+      <div class="afectacion-card"><div class="afectacion-icon">📚</div><div><div class="afectacion-area">Estudio</div><div class="afectacion-desc">Problemas de concentración, especialmente en teletrabajo y estudio en casa</div></div></div>
+      <div class="afectacion-card"><div class="afectacion-icon">💻</div><div><div class="afectacion-area">Trabajo</div><div class="afectacion-desc">Interrupciones frecuentes en llamadas y reuniones virtuales</div></div></div>
+      <div class="afectacion-card"><div class="afectacion-icon">😮‍💨</div><div><div class="afectacion-area">Descanso</div><div class="afectacion-desc">Sensación de cansancio acumulado y fatiga auditiva</div></div></div>
+      <div class="afectacion-card"><div class="afectacion-icon">⚡</div><div><div class="afectacion-area">Estrés</div><div class="afectacion-desc">Irritabilidad, ansiedad y alteración del estado de ánimo</div></div></div>
+      <div class="afectacion-card"><div class="afectacion-icon">❤️</div><div><div class="afectacion-area">Fisiológico</div><div class="afectacion-desc">Cambios en frecuencia cardiaca y respiratoria (exposición prolongada)</div></div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:5rem;" class="fade-in">
+    <p class="tabla-subtitulo">Cruce de referencias — Brecha entre ciencia y gestión pública</p>
+    <div class="cruce-grid">
+      <div class="cruce-card">
+        <div class="cruce-num">01</div>
+        <div class="cruce-titulo">Entre la OMS y la norma colombiana</div>
+        <div class="cruce-texto">La OMS recomienda no superar 53 dB diurnos ni 45 dB nocturnos. La Resolución 0627/2006 permite 65 dB de día y 55 de noche en zonas residenciales. Incluso cumpliendo la norma colombiana, se superan los umbrales de riesgo internacionales.</div>
+      </div>
+      <div class="cruce-card">
+        <div class="cruce-num">02</div>
+        <div class="cruce-titulo">Entre la norma colombiana y la realidad de la obra</div>
+        <div class="cruce-texto">La maquinaria genera entre 85 y 125 dB. A 50 metros persisten niveles de 70–85 dB, superando siempre el límite de 65 dB. La obra incumple sistemáticamente la norma en toda el área de influencia del sector Robledo.</div>
+      </div>
+      <div class="cruce-card">
+        <div class="cruce-num">03</div>
+        <div class="cruce-titulo">Entre la gestión pública declarada y la experiencia comunitaria</div>
+        <div class="cruce-texto">No hay evidencia pública de monitoreos acústicos accesibles y verificables. La comunidad vive el ruido pero no tiene acceso a su medición oficial. La opacidad del dato es en sí misma un hallazgo clave del proyecto.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FASE 3 — TESTIMONIOS -->
+<section id="testimonios">
+  <div class="section-tag">Fase 03</div>
+  <h2 class="section-title">Memoria viva<br>Voces del sector</h2>
+
+  <p class="testimonios-intro">
+    Testimonios de dos habitantes del sector Robledo con 12 y 20 años de residencia en la vía de la 80, recogidos desde el inicio de las excavaciones del Metro. Sus relatos convierten los datos acústicos en experiencia vivida.
+  </p>
+
+  <div class="testimonios-grid fade-in">
+
+    <div class="testimonio-card">
+      <span class="testimonio-comilla">"</span>
+      <div class="testimonio-texto">
+        Mi esposo y yo llevamos aproximadamente 12 años acá en el sector de la vía del 80. Desde que iniciaron las excavaciones hace unos meses el cambio fue inmediato y muy notorio — fue horrible. El tiempo más difícil es en las mañanas, muy temprano, y como al mediodía: es el ruido más estresante, desesperante.
+        <br><br>
+        Ya no puedo descansar bien. Yo trabajo desde casa y me tocó pedir un traslado a la empresa porque no me dejaban trabajar en la casa por el tema del ruido. He tenido muchos dolores de cabeza constantes, estrés y problemas para dormir, y más porque soy una persona que sufre de migraña — me ha afectado demasiado.
+        <br><br>
+        Presenté una queja y las respuestas fueron muy básicas: que era de la obra y que no podían hacer nada, que no podían controlar el ruido y que eran las horas más adecuadas para ellos trabajar. Pero no tienen en cuenta el tema de la regulación de esos sonidos.
+        <br><br>
+        Me gustaría que respeten los horarios y que controlen el nivel de ruido porque sí está afectando la salud de mi esposo, de los vecinos y la mía. Tengo un perro y un gato que también se estresan mucho. Quisiera que al menos regulen esos sonidos.
+      </div>
+      <div class="testimonio-footer">
+        <div class="testimonio-perfil">Residente — 12 años en el sector</div>
+        <div class="testimonio-tags">
+          <span class="tag">Teletrabajo</span>
+          <span class="tag">Migraña</span>
+          <span class="tag">Queja presentada</span>
+          <span class="tag">Sin respuesta efectiva</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonio-card">
+      <span class="testimonio-comilla">"</span>
+      <div class="testimonio-texto">
+        Llevamos viviendo en este sector aproximadamente 20 años, desde que logramos conseguir casa propia. El cambio en el ambiente fue de inmediato. Una vez empezaron a transportar la maquinaria, el ruido ha sido impresionante.
+        <br><br>
+        El ruido es más molesto en las horas de la mañana, e incluso algunos días hacen turnos de la noche. Mientras uno se duerme hasta que se despierta es el ruido. Yo estaba teniendo un curso de inglés virtual en las mañanas y me tocó pasar el curso a otro horario porque aun usando auriculares, el ruido era tan fuerte que no podía ver la clase.
+        <br><br>
+        Para mis padres, que ya son adultos mayores, el ruido les da aún más duro: mucho dolor de cabeza, no poder dormir bien, muchas veces hasta insomnio. Hay noches en las que uno ya no se percata del ruido porque se acostumbra, pero es molesto — no deja de ser molesto.
+        <br><br>
+        No hemos presentado alguna queja porque tampoco sabemos dónde llevar ese caso. Al inicio de la obra pasaron entregando tapones para los oídos — eso no es suficiente. Pediría que cambiaran el horario de la construcción, que trabajaran del mediodía a la tarde, porque pasar toda la noche con ruido hasta que uno se despierta es de lo más horrible.
+      </div>
+      <div class="testimonio-footer">
+        <div class="testimonio-perfil">Residente — 20 años en el sector</div>
+        <div class="testimonio-tags">
+          <span class="tag">Adultos mayores</span>
+          <span class="tag">Turnos nocturnos</span>
+          <span class="tag">Insomnio</span>
+          <span class="tag">Sin canal de queja</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="destacado-strip fade-in">
+    <div class="destacado-item">
+      <div class="destacado-frase">"Me tocó pedir un traslado a la empresa porque no me dejaban trabajar en la casa por el tema del ruido."</div>
+      <div class="destacado-origen">Residente — 12 años en el sector</div>
+    </div>
+    <div class="destacado-item">
+      <div class="destacado-frase">"Algunos días hacen turnos de la noche. Mientras uno se duerme hasta que se despierta es el ruido."</div>
+      <div class="destacado-origen">Residente — 20 años en el sector</div>
+    </div>
+    <div class="destacado-item">
+      <div class="destacado-frase">"Las respuestas fueron muy básicas: que era de la obra y que no podían hacer nada."</div>
+      <div class="destacado-origen">Residente — 12 años en el sector</div>
+    </div>
+    <div class="destacado-item">
+      <div class="destacado-frase">"No sabemos dónde llevar ese caso. Pasaron entregando tapones para los oídos — eso no es suficiente."</div>
+      <div class="destacado-origen">Residente — 20 años en el sector</div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <div class="footer-logo">SONO-RAÍZ</div>
+  <div class="footer-info">
+    Investigación transmedia sobre impacto acústico<br>
+    Metro de la 80 — Sector Robledo, Medellín<br>
+    2026
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
